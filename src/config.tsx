@@ -21,6 +21,11 @@ export type GoI18nKey =
   | 'go.preview'
   | 'go.qrcode'
   | 'go.files'
+  | 'go.panels'
+  | 'go.code.show'
+  | 'go.code.hide'
+  | 'go.preview.show'
+  | 'go.preview.hide'
   | 'go.scan.message-1'
   | 'go.scan.message-2'
   | 'go.qrcode.copy-link'
@@ -64,6 +69,11 @@ const GO_I18N_EN: GoI18nCatalog = {
   'go.preview': 'Preview',
   'go.qrcode': 'QR Code',
   'go.files': 'Files',
+  'go.panels': 'Panel visibility controls',
+  'go.code.show': 'Show code',
+  'go.code.hide': 'Hide code',
+  'go.preview.show': 'Show preview',
+  'go.preview.hide': 'Hide preview',
   'go.scan.message-1': 'Scan the QR code with',
   'go.scan.message-2': 'to preview on device.',
   'go.qrcode.copy-link': 'Copy link',
@@ -101,6 +111,11 @@ const GO_I18N_ZH: GoI18nCatalog = {
   'go.preview': '预览',
   'go.qrcode': '二维码',
   'go.files': '文件',
+  'go.panels': '面板显示控制',
+  'go.code.show': '显示代码',
+  'go.code.hide': '隐藏代码',
+  'go.preview.show': '显示预览',
+  'go.preview.hide': '隐藏预览',
   'go.scan.message-1': '请下载',
   'go.scan.message-2': '扫描二维码预览',
   'go.qrcode.copy-link': '复制链接',

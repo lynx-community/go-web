@@ -340,6 +340,29 @@
   .footer-actions {
     flex: 0 0 auto;
   }
+
+  .panel-toggles {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .panel-toggles button.panel-toggle {
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    color: var(--semi-color-text-2);
+    background: transparent;
+
+    &:hover {
+      background: var(--semi-color-fill-0);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--semi-color-focus-border);
+      outline-offset: -2px;
+    }
+  }
 }
 
 .footer-text {
@@ -444,9 +467,6 @@
     .switch-schema {
       display: none;
     }
-    .toggle-label {
-      display: none;
-    }
   }
 
   // Container query: same as @media above, fires when the Go component's
@@ -484,9 +504,6 @@
       }
     }
     .switch-schema {
-      display: none;
-    }
-    .toggle-label {
       display: none;
     }
   }
