@@ -341,6 +341,176 @@ async function choose(selectIndex, label) {
   });
 }
 
+for (const [lang, labels] of [
+  [
+    'en',
+    {
+      group: 'Panel visibility controls',
+      showCode: 'Show code',
+      hideCode: 'Hide code',
+      showPreview: 'Show preview',
+      hidePreview: 'Hide preview',
+    },
+  ],
+  [
+    'zh-CN',
+    {
+      group: '面板显示控制',
+      showCode: '显示代码',
+      hideCode: '隐藏代码',
+      showPreview: '显示预览',
+      hidePreview: '隐藏预览',
+    },
+  ],
+]) {
+  test(`pane buttons toggle independently and keep one pane visible (${lang})`, async () => {
+    // JSDOM has no layout. Keep the initial measurement in horizontal mode.
+    const getBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
+    try {
+      HTMLElement.prototype.getBoundingClientRect = () =>
+        new window.DOMRect(0, 0, 960, 600);
+      renderContent(
+        { useLang: () => lang },
+        { mode: 'linked', currentFileName: 'src/App.tsx' },
+      );
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = getBoundingClientRect;
+    }
+    const group = host.querySelector(
+      `[role="group"][aria-label="${labels.group}"]`,
+    );
+    assert(group, 'Panel visibility controls are labeled');
+    const buttons = group.querySelectorAll('button');
+    assert.equal(buttons.length, 2);
+    const [codeButton, previewButton] = buttons;
+    const code = host.querySelector(
+      '[role="region"][aria-label="src/App.tsx"]',
+    );
+    const splitPane = host.querySelector('.split-pane');
+    const preview = splitPane?.querySelector('.split-pane__second');
+    assert(code);
+    assert(splitPane);
+    assert(preview);
+    // JSDOM has no layout. Give the split pane room to expand when code hides.
+    Object.defineProperty(splitPane, 'clientWidth', { value: 960 });
+    splitPane.style.padding = '0px';
+
+    function assertPanes(showCode, showPreview) {
+      assert.equal(codeButton.getAttribute('aria-pressed'), String(showCode));
+      assert.equal(
+        previewButton.getAttribute('aria-pressed'),
+        String(showPreview),
+      );
+      assert.equal(
+        codeButton.getAttribute('aria-label'),
+        showCode ? labels.hideCode : labels.showCode,
+      );
+      assert.equal(
+        previewButton.getAttribute('aria-label'),
+        showPreview ? labels.hidePreview : labels.showPreview,
+      );
+      assert.equal(code.tabIndex, showCode ? 0 : -1);
+      const previewSize = parseFloat(preview.style.flexBasis);
+      assert.equal(previewSize > 0, showPreview);
+      assert.equal(splitPane.clientWidth - previewSize - 10 > 0, showCode);
+    }
+    function click(button) {
+      act(() =>
+        button.dispatchEvent(new MouseEvent('click', { bubbles: true })),
+      );
+    }
+
+    assertPanes(true, true);
+    click(codeButton);
+    assertPanes(false, true);
+    click(codeButton);
+    assertPanes(true, true);
+    click(previewButton);
+    assertPanes(true, false);
+    // Hiding the last visible pane must reveal the other pane.
+    click(codeButton);
+    assertPanes(false, true);
+    click(previewButton);
+    assertPanes(true, false);
+    click(previewButton);
+    assertPanes(true, true);
+
+    for (const button of buttons) {
+      assert.equal(button.getAttribute('title'), null);
+      await act(async () => {
+        button.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+        button.focus();
+        await nextTask();
+      });
+      assert.equal(document.activeElement, button);
+      assert.equal(document.querySelector('[role="tooltip"]'), null);
+      await act(async () => {
+        button.dispatchEvent(
+          new MouseEvent('mouseout', {
+            bubbles: true,
+            relatedTarget: document.body,
+          }),
+        );
+        button.blur();
+        await nextTask();
+      });
+    }
+  });
+}
+
+test('narrow layouts put code above preview and rotate both pane icons', () => {
+  const getBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
+  // Supply the split pane height before the effect switches it to vertical.
+  onCommit = () => {
+    const splitPane = host.querySelector('.split-pane');
+    if (!splitPane) return;
+    Object.defineProperty(splitPane, 'clientHeight', {
+      configurable: true,
+      value: 600,
+    });
+    splitPane.style.padding = '0px';
+  };
+  try {
+    HTMLElement.prototype.getBoundingClientRect = () =>
+      new window.DOMRect(0, 0, 480, 600);
+    renderContent({}, { mode: 'linked', currentFileName: 'src/App.tsx' });
+  } finally {
+    HTMLElement.prototype.getBoundingClientRect = getBoundingClientRect;
+    onCommit = undefined;
+  }
+
+  const splitPane = host.querySelector('.split-pane');
+  assert(splitPane);
+  assert.equal(splitPane.style.flexDirection, 'column');
+  assert(
+    splitPane
+      .querySelector('.split-pane__first')
+      ?.querySelector('[role="region"][aria-label="src/App.tsx"]'),
+    'Code is in the top pane',
+  );
+  const preview = splitPane.querySelector('.split-pane__second');
+  assert(
+    preview?.querySelector('svg[width="128"]'),
+    'QR preview is in the bottom pane',
+  );
+  assert(parseFloat(preview.style.flexBasis) > 0);
+  assert.equal(
+    splitPane
+      .querySelector('[role="separator"]')
+      ?.getAttribute('aria-orientation'),
+    'horizontal',
+  );
+  for (const label of ['Hide code', 'Hide preview']) {
+    const button = host.querySelector(`button[aria-label="${label}"]`);
+    assert(button, `${label} control is rendered`);
+    assert.equal(button.getAttribute('aria-pressed'), 'true');
+    assert.equal(
+      button.querySelector('svg path')?.getAttribute('transform'),
+      'rotate(90 8 8)',
+    );
+  }
+});
+
 test('plain scan links preserve English and Chinese spacing and app names', () => {
   renderContent({
     explorerText: 'Example Host',

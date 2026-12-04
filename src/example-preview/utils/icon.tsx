@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
 import {
   DEFAULT_FOLDER,
@@ -51,6 +51,64 @@ export function IconFullscreen(props: SVGProps<SVGSVGElement>) {
       <path
         fill="currentColor"
         d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"
+      />
+    </svg>
+  );
+}
+
+type IconPanelToggleProps = SVGProps<SVGSVGElement> & {
+  side: 'start' | 'end';
+  vertical: boolean;
+  active: boolean;
+};
+
+/*
+ * Microsoft Codicons, by Microsoft Corporation and contributors.
+ * https://github.com/microsoft/vscode-codicons
+ *
+ * Icons: layout-sidebar-left, layout-sidebar-left-off,
+ * layout-sidebar-right, layout-sidebar-right-off.
+ * Source: https://github.com/microsoft/vscode-codicons/tree/cb0b06467280994329327722bc71dcd5ffda27e5/src/icons
+ *
+ * Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+ * https://creativecommons.org/licenses/by/4.0/
+ * The artwork retains this license independently of the package's Apache-2.0.
+ *
+ * Modifications: React wrapping, relative sizing, and rotation for vertical
+ * pane layouts. The original SVG path geometry is unchanged.
+ */
+const panelIconPaths = {
+  start: {
+    on: 'M12.5 1C13.881 1 15 2.119 15 3.5V12.5C15 13.881 13.881 15 12.5 15H3.5C2.119 15 1 13.881 1 12.5V3.5C1 2.119 2.119 1 3.5 1H12.5ZM12.5 14C13.328 14 14 13.328 14 12.5V3.5C14 2.672 13.328 2 12.5 2H7V14H12.5Z',
+    off: 'M1 3.5V12.5C1 13.879 2.122 15 3.5 15H12.5C13.878 15 15 13.879 15 12.5V3.5C15 2.122 13.878 1 12.5 1H3.5C2.122 1 1 2.122 1 3.5ZM12.5 14H7V2H12.5C13.327 2 14 2.673 14 3.5V12.5C14 13.327 13.327 14 12.5 14ZM2 3.5C2 2.673 2.673 2 3.5 2H6V14H3.5C2.673 14 2 13.327 2 12.5V3.5Z',
+  },
+  end: {
+    on: 'M12.5 1C13.881 1 15 2.119 15 3.5V12.5C15 13.881 13.881 15 12.5 15H3.5C2.119 15 1 13.881 1 12.5V3.5C1 2.119 2.119 1 3.5 1H12.5ZM9 14V2H3.5C2.672 2 2 2.672 2 3.5V12.5C2 13.328 2.672 14 3.5 14H9Z',
+    off: 'M12.5 1H3.5C2.122 1 1 2.122 1 3.5V12.5C1 13.879 2.122 15 3.5 15H12.5C13.878 15 15 13.879 15 12.5V3.5C15 2.122 13.878 1 12.5 1ZM2 12.5V3.5C2 2.673 2.673 2 3.5 2H9V14H3.5C2.673 14 2 13.327 2 12.5ZM14 12.5C14 13.327 13.327 14 12.5 14H10V2H12.5C13.327 2 14 2.673 14 3.5V12.5Z',
+  },
+};
+
+/** Official sidebar pairs; rotating maps left/right to top/bottom panes. */
+export function IconPanelToggle({
+  side,
+  vertical,
+  active,
+  ...props
+}: IconPanelToggleProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      width="1em"
+      height="1em"
+      focusable="false"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d={panelIconPaths[side][active ? 'on' : 'off']}
+        fill="currentColor"
+        transform={vertical ? 'rotate(90 8 8)' : undefined}
       />
     </svg>
   );

@@ -6,7 +6,6 @@ import {
   Select,
   SideSheet,
   Space,
-  Switch,
   TabPane,
   Tabs,
   Toast,
@@ -37,6 +36,7 @@ import {
   IconFullscreen,
   IconGithub,
   IconOpenExternal,
+  IconPanelToggle,
   IconRefresh,
 } from '../utils/icon';
 import {
@@ -970,54 +970,52 @@ export function ExampleContent({
               />
             )}
             {hasPreview && mode === 'linked' && (
-              <Space spacing={6}>
-                <Typography.Text
-                  size="small"
+              <div
+                className={s['panel-toggles']}
+                role="group"
+                aria-label={t('go.panels')}
+              >
+                <Button
+                  className={s['panel-toggle']}
+                  theme="borderless"
                   type="tertiary"
-                  className={s['toggle-label']}
-                >
-                  Code
-                </Typography.Text>
-                <Switch
-                  style={{
-                    backgroundColor: showCode
-                      ? 'var(--semi-color-info)'
-                      : 'var(--semi-color-fill-0)',
-                    cursor: 'pointer',
-                  }}
-                  checked={showCode}
-                  onChange={(checked) => {
-                    setShowCode(checked);
-                    if (!checked && !showPreview) setShowPreview(true);
-                  }}
                   size="small"
+                  aria-label={t(showCode ? 'go.code.hide' : 'go.code.show')}
+                  aria-pressed={showCode}
+                  icon={
+                    <IconPanelToggle
+                      side="start"
+                      vertical={isVertical}
+                      active={showCode}
+                    />
+                  }
+                  onClick={() => {
+                    setShowCode(!showCode);
+                    if (showCode && !showPreview) setShowPreview(true);
+                  }}
                 />
-              </Space>
-            )}
-            {hasPreview && mode === 'linked' && (
-              <Space spacing={6}>
-                <Typography.Text
-                  size="small"
+                <Button
+                  className={s['panel-toggle']}
+                  theme="borderless"
                   type="tertiary"
-                  className={s['toggle-label']}
-                >
-                  {t('go.preview')}
-                </Typography.Text>
-                <Switch
-                  style={{
-                    backgroundColor: showPreview
-                      ? 'var(--semi-color-info)'
-                      : 'var(--semi-color-fill-0)',
-                    cursor: 'pointer',
-                  }}
-                  checked={showPreview}
-                  onChange={(v) => {
-                    setShowPreview(v);
-                    if (!v && !showCode) setShowCode(true);
-                  }}
                   size="small"
+                  aria-label={t(
+                    showPreview ? 'go.preview.hide' : 'go.preview.show',
+                  )}
+                  aria-pressed={showPreview}
+                  icon={
+                    <IconPanelToggle
+                      side="end"
+                      vertical={isVertical}
+                      active={showPreview}
+                    />
+                  }
+                  onClick={() => {
+                    setShowPreview(!showPreview);
+                    if (showPreview && !showCode) setShowCode(true);
+                  }}
                 />
-              </Space>
+              </div>
             )}
             {mode !== 'preview' &&
               fullscreenMode === 'all' &&
