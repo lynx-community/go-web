@@ -1,5 +1,17 @@
 # @lynx-js/go-web
 
+## 0.16.0
+
+### Minor Changes
+
+- Replace the code and preview switches with compact Microsoft Codicons. ([#107](https://github.com/lynx-community/go-web/pull/107))
+  Filled and outline icons show pane visibility, follow the split layout,
+  and include localized accessibility labels.
+
+### Patch Changes
+
+- Align the example version tooltip to the right so it expands to the left. ([#109](https://github.com/lynx-community/go-web/pull/109))
+
 ## 0.15.0
 
 ### Minor Changes
