@@ -33,7 +33,7 @@ export function ExampleVersion({
   return (
     <Tooltip
       content={<div className={s['footer-version-tooltip']}>{description}</div>}
-      position="topLeft"
+      position="topRight"
       spacing={8}
       getPopupContainer={getPopupContainer}
     >
