@@ -83,11 +83,23 @@ They are resolved per field, not merged into one configuration object.
 | Tab and Web loading screen | Instance prop → provider option → component fallback. Availability and preview-image loading depend on resolved example data. `webPreview=false` disables Web and ignores a Web default tab. |
 | Preview image              | Nonempty `img` prop → metadata `previewImage` → no image.                                                                                                                                    |
 | Native framework           | Instance `nativeFramework` via `??` → metadata value → universal host behavior.                                                                                                              |
-| Initial bundle             | `defaultEntryFile` exact, then prefix match; otherwise `defaultEntryName`; otherwise first metadata entry. An explicit selection that misses does not fall back to the first entry.          |
+| Initial bundle             | Choose a branch by which selector is provided, not by whether a match is found. See the initial bundle rules below.                                                                          |
 | Web entry                  | The initial entry's nonempty `webHostFile` takes precedence over `webFile`. QR entry selection and initial Web selection remain distinct state.                                              |
 | URL roots                  | `exampleBasePath` is a URL path or full URL. Site-root paths use the host's idempotent `withBase`; cross-origin asset roots retain their own origin.                                         |
 | Disk roots                 | `GoConfig.ssgExampleRoot` and HTML `exampleRoot` are Node filesystem paths. They are not resolved through `withBase`.                                                                        |
 | Chrome text                | Partial `config.i18n` override → language catalog → English → raw key. An empty-string override is valid.                                                                                    |
+
+Initial bundle selection uses mutually exclusive branches:
+
+1. With a nonempty `defaultEntryFile`, try an exact file match, then a
+   prefix match.
+2. Only when `defaultEntryFile` is absent or empty, use a nonempty
+   `defaultEntryName` to match by name.
+3. Only when both selectors are absent or empty, use the first metadata
+   entry.
+
+An explicit selector with no match does not fall through to another
+selector or the first entry.
 
 `GoI18nCatalog` remains a complete dictionary: adding package keys requires
 handwritten complete catalogs to add them. Partial `GoConfig.i18n`
