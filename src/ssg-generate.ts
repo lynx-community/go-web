@@ -6,7 +6,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import type { ExampleMetadata } from './example-preview';
+import type { ExampleMetadata } from './example-preview/types';
 import { getFileCodeLanguage } from './example-preview/utils/example-data';
 import { getExampleVersionText } from './example-preview/utils/example-version';
 

@@ -1,20 +1,13 @@
-export {
-  GoConfigProvider,
-  useGoConfig,
-  GO_I18N_EN,
-  GO_I18N_ZH,
-  translateGoI18n,
-} from './config';
+export { GoConfigProvider, useGoConfig } from './config';
+export type { GoConfig, PreviewTab, WebLoadingScreen } from './config-types';
+export { GO_I18N_EN, GO_I18N_ZH, translateGoI18n } from './i18n';
+export type { GoI18nCatalog, GoI18nKey, GoI18nOverrides } from './i18n';
+export { ExamplePreview } from './example-preview/example-preview';
 export type {
-  GoConfig,
-  GoI18nCatalog,
-  GoI18nKey,
-  GoI18nOverrides,
-  PreviewTab,
-  WebLoadingScreen,
-} from './config';
-export { ExamplePreview, type ExamplePreviewProps } from './example-preview';
-export type { ExampleMetadata, ExamplePreviewMode } from './example-preview';
+  ExampleMetadata,
+  ExamplePreviewMode,
+  ExamplePreviewProps,
+} from './example-preview/types';
 export type {
   SchemaOptionType,
   SchemaOptionsData,

@@ -1,5 +1,6 @@
 import { Tooltip } from '@douyinfe/semi-ui';
-import { translateGoI18n, useGoConfig } from '../../config';
+import { useGoConfig } from '../../config';
+import { translateGoI18n } from '../../i18n';
 import { getExampleVersionText } from '../utils/example-version';
 import s from './index.module.scss';
 

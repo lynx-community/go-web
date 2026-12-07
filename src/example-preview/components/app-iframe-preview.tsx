@@ -1,20 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LoadingOverlay } from './loading-overlay';
 
-type WebHostLoadState = {
+type AppIframeLoadState = {
   ready: boolean;
   rendered: boolean;
   stage: 'rendering' | null;
   error: string | null;
 };
 
-export type WebHostIframeProps = {
+export type AppIframePreviewProps = {
   show: boolean;
   /** Absolute URL to a complete Web application entry, usually index.html. */
   src: string;
   reloadKey?: number;
   onCanRefreshChange?: (canRefresh: boolean) => void;
-  onLoadStateChange?: (state: WebHostLoadState) => void;
+  onLoadStateChange?: (state: AppIframeLoadState) => void;
   hideOverlay?: boolean;
 };
 
@@ -37,14 +37,14 @@ const IFRAME_STYLE: React.CSSProperties = {
  * Hosts a complete Web application instead of mounting a `.web.bundle`
  * directly. The application owns its runtime, bridge and `<lynx-view>`.
  */
-export const WebHostIframe = ({
+export const AppIframePreview = ({
   show,
   src,
   reloadKey = 0,
   onCanRefreshChange,
   onLoadStateChange,
   hideOverlay = false,
-}: WebHostIframeProps) => {
+}: AppIframePreviewProps) => {
   const [loaded, setLoaded] = useState(false);
   const [navigationSrc, setNavigationSrc] = useState('');
   const [loadError, setLoadError] = useState<string | null>(null);

@@ -19,7 +19,7 @@ import { useLang, useDark, withBase, NoSSR } from '@rspress/core/runtime';
 import { CodeBlockRuntime, Link } from '@theme';
 import type { CodeBlockRuntimeProps } from '@theme';
 import { transformerAddLineNumbers } from '@rspress/core/shiki-transformers';
-import type { GoConfig } from '../config';
+import type { GoConfig } from '../config-types';
 
 /**
  * CodeBlock wrapper that delegates to rspress's CodeBlockRuntime

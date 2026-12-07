@@ -12,7 +12,10 @@ import fs from 'fs';
 import path from 'path';
 import { useMemo } from 'react';
 import { useGoConfig } from './config';
-import type { ExampleMetadata, ExamplePreviewProps } from './example-preview';
+import type {
+  ExampleMetadata,
+  ExamplePreviewProps,
+} from './example-preview/types';
 import { getFileCodeLanguage } from './example-preview/utils/example-data';
 import { getExampleVersionText } from './example-preview/utils/example-version';
 
