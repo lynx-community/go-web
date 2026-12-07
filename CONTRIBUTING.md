@@ -3,6 +3,10 @@
 This repository develops `@lynx-js/go-web` and its standalone and
 Rspress example apps.
 
+See [Architecture](docs/architecture.md) for public entry points, file
+responsibilities, dependency direction and rendering contracts. Update the
+guide alongside changes to these boundaries.
+
 ## Prerequisites
 
 - Node.js matching `engines.node` in `package.json`, currently

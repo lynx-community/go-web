@@ -4,8 +4,8 @@ import type { WebPreviewMode } from '../utils/resolve-web-preview';
 import { DefaultNoSSR, useGoConfig } from '../../config';
 import s from './index.module.scss';
 
-const WebIframe = React.lazy(() =>
-  import('./web-iframe').then((module) => ({ default: module.WebIframe })),
+const LynxPreview = React.lazy(() =>
+  import('./lynx-preview').then((module) => ({ default: module.LynxPreview })),
 );
 
 export type UltraLynxViewProps = {
@@ -60,7 +60,7 @@ export function UltraLynxView({
     <div className={s.ultra}>
       <NoSSRComponent>
         <Suspense fallback={null}>
-          <WebIframe
+          <LynxPreview
             show
             autoGesture={autoGesture}
             src={src}

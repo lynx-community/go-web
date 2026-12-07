@@ -572,6 +572,9 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for prerequisites, installation,
 local development, example assets, CI checks, package previews, and
 contribution conventions.
 
+The [architecture guide](https://github.com/lynx-community/go-web/blob/main/docs/architecture.md)
+maps public entry points, file responsibilities and rendering contracts.
+
 ## License
 
 Apache-2.0

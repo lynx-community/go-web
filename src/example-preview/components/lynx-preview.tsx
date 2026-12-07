@@ -53,7 +53,7 @@ type AutoFitBiases = {
   interiorCoverPush: number;
 };
 
-type WebIframeProps = {
+type LynxPreviewProps = {
   show: boolean;
   src: string;
   /**
@@ -94,7 +94,7 @@ type WebIframeProps = {
   hideOverlay?: boolean;
 };
 
-type UseWebIframeControllerArgs = {
+type UseLynxPreviewControllerArgs = {
   src: string;
   lynxView: LynxView | null;
   reloadKey: number;
@@ -104,7 +104,7 @@ type UseWebIframeControllerArgs = {
 /** web-core marks torn-down page roots with this before clearing the shadow. */
 const LYNX_DISPOSED_ATTR = 'l-disposed';
 
-type UseWebIframeControllerResult = {
+type UseLynxPreviewControllerResult = {
   /**
    * Lynx runtime module is loaded (web-core import resolved).
    * This does not imply the bundle has been loaded or rendered.
@@ -232,12 +232,12 @@ function formatLynxErrorMessage(value: unknown): string | null {
   return String(value);
 }
 
-function useWebIframeController({
+function useLynxPreviewController({
   src,
   lynxView,
   reloadKey,
   onCanRefreshChange,
-}: UseWebIframeControllerArgs): UseWebIframeControllerResult {
+}: UseLynxPreviewControllerArgs): UseLynxPreviewControllerResult {
   const [ready, setReady] = useState(false);
   const [rendered, setRendered] = useState(false);
   const [bundlePhase, setBundlePhase] = useState<'downloading' | 'rendering'>(
@@ -668,7 +668,7 @@ function computeAutoFitBiases(args: {
   };
 }
 
-export const WebIframe = ({
+export const LynxPreview = ({
   show,
   src,
   autoGesture,
@@ -682,7 +682,7 @@ export const WebIframe = ({
   onCanRefreshChange,
   onLoadStateChange,
   hideOverlay = false,
-}: WebIframeProps) => {
+}: LynxPreviewProps) => {
   const [lynxView, setLynxView] = useState<LynxView | null>(null);
   const browserConfigInitializedRef = useRef<WeakSet<LynxView>>(new WeakSet());
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -802,7 +802,7 @@ export const WebIframe = ({
     tryInitBrowserConfig,
   ]);
 
-  const { ready, rendered, stage, error } = useWebIframeController({
+  const { ready, rendered, stage, error } = useLynxPreviewController({
     src,
     lynxView,
     reloadKey,

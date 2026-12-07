@@ -34,8 +34,8 @@ const IFRAME_STYLE: React.CSSProperties = {
 };
 
 /**
- * Hosts a complete Web application instead of mounting a `.web.bundle`
- * directly. The application owns its runtime, bridge and `<lynx-view>`.
+ * Hosts a complete Web application in an iframe. The application owns its
+ * runtime, bridge and `<lynx-view>`; Go manages iframe loading and reload.
  */
 export const WebHostIframe = ({
   show,
