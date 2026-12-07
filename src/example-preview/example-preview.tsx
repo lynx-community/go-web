@@ -3,7 +3,7 @@ import useSWR from 'swr';
 import useSWRMutation from 'swr/mutation';
 import { useGoConfig } from '../config';
 import { ExampleContent } from './components/example-content';
-import { AppIframePreview } from './components/app-iframe-preview';
+import { WebHostIframe } from './components/web-host-iframe';
 import { UltraLynxView } from './components/ultra-lynx-view';
 import { isAssetFileType } from './utils/example-data';
 import { resolveSiteUrl } from './utils/site-url';
@@ -292,7 +292,7 @@ export const ExamplePreview = (props: ExamplePreviewProps) => {
           zIndex: 99999,
         }}
       >
-        <AppIframePreview show src={defaultWebPreviewFile} />
+        <WebHostIframe show src={defaultWebPreviewFile} />
       </div>
     ) : (
       <UltraLynxView

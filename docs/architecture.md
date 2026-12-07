@@ -23,30 +23,30 @@ public package subpaths.
 
 ## File responsibilities
 
-| File under `src/`                                   | Responsibility                                                                                                       |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `config-types.ts`                                   | `GoConfig`, host capability types, `PreviewTab` and `WebLoadingScreen`; type-only dependencies.                      |
-| `config.tsx`                                        | React context, provider and fallback rendering hooks/components. Retains existing configuration and i18n re-exports. |
-| `i18n.ts`                                           | Package chrome keys, catalogs, partial overrides and translation fallback; no runtime imports.                       |
-| `example-preview/types.ts`                          | Instance props, preview modes and example metadata; type-only dependencies.                                          |
-| `example-preview/index.tsx`                         | Compatibility re-exports for the component and its types.                                                            |
-| `example-preview/example-preview.tsx`               | Rendering-path selection, metadata/source loading, initial entry and asset URL resolution, and UI composition.       |
-| `example-preview/components/index.tsx`              | Compatibility re-export for `ExampleContent`.                                                                        |
-| `example-preview/components/example-content.tsx`    | Panels, tabs, layout, QR/deep-link controls, fullscreen and footer composition.                                      |
-| `example-preview/components/lynx-preview.tsx`       | Raw `.web.bundle` preview: runtime loading, `<lynx-view>` lifecycle, sizing, refresh and gestures.                   |
-| `example-preview/components/app-iframe-preview.tsx` | Complete Web application iframe: navigation, same-origin preflight, load/error signals and reload.                   |
-| `example-preview/components/ultra-lynx-view.tsx`    | Public frameless raw-bundle host, body scroll ownership and Escape handling.                                         |
-| `example-preview/hooks/`                            | Client detection, sizing, schema/tree selection and browser interaction hooks.                                       |
-| `example-preview/utils/`                            | Existing data, URL, framework, fit and presentation helpers; see dependency limits below.                            |
-| `ssg.tsx`                                           | React configuration bridge, disk loading and Markdown text generation.                                               |
-| `ssg-generate.ts`                                   | Disk loading and HTML generation without JSX or React runtime imports.                                               |
-| `embed.ts`                                          | Serializable SDK options, messages and `mount/update/destroy`.                                                       |
-| `adapters/rspress.tsx`                              | Maps host capabilities onto `GoConfig`; does not supply Go translations.                                             |
+| File under `src/`                                | Responsibility                                                                                                       |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `config-types.ts`                                | `GoConfig`, host capability types, `PreviewTab` and `WebLoadingScreen`; type-only dependencies.                      |
+| `config.tsx`                                     | React context, provider and fallback rendering hooks/components. Retains existing configuration and i18n re-exports. |
+| `i18n.ts`                                        | Package chrome keys, catalogs, partial overrides and translation fallback; no runtime imports.                       |
+| `example-preview/types.ts`                       | Instance props, preview modes and example metadata; type-only dependencies.                                          |
+| `example-preview/index.tsx`                      | Compatibility re-exports for the component and its types.                                                            |
+| `example-preview/example-preview.tsx`            | Rendering-path selection, metadata/source loading, initial entry and asset URL resolution, and UI composition.       |
+| `example-preview/components/index.tsx`           | Compatibility re-export for `ExampleContent`.                                                                        |
+| `example-preview/components/example-content.tsx` | Panels, tabs, layout, QR/deep-link controls, fullscreen and footer composition.                                      |
+| `example-preview/components/lynx-preview.tsx`    | Raw `.web.bundle` preview: runtime loading, `<lynx-view>` lifecycle, sizing, refresh and gestures.                   |
+| `example-preview/components/web-host-iframe.tsx` | Complete Web application iframe: navigation, same-origin preflight, load/error signals and reload.                   |
+| `example-preview/components/ultra-lynx-view.tsx` | Public frameless raw-bundle host, body scroll ownership and Escape handling.                                         |
+| `example-preview/hooks/`                         | Client detection, sizing, schema/tree selection and browser interaction hooks.                                       |
+| `example-preview/utils/`                         | Existing data, URL, framework, fit and presentation helpers; see dependency limits below.                            |
+| `ssg.tsx`                                        | React configuration bridge, disk loading and Markdown text generation.                                               |
+| `ssg-generate.ts`                                | Disk loading and HTML generation without JSX or React runtime imports.                                               |
+| `embed.ts`                                       | Serializable SDK options, messages and `mount/update/destroy`.                                                       |
+| `adapters/rspress.tsx`                           | Maps host capabilities onto `GoConfig`; does not supply Go translations.                                             |
 
 For a new metadata field, start in `example-preview/types.ts`, then update
 each consuming renderer. For a chrome translation, use `i18n.ts` and its
 UI consumer. For a Web runtime change, start in `lynx-preview.tsx`;
-application navigation belongs in `app-iframe-preview.tsx`.
+application navigation belongs in `web-host-iframe.tsx`.
 
 ## Dependency direction
 
@@ -134,16 +134,17 @@ will address these differences.
 
 ## Web and embed ownership
 
-For a raw `webFile`, Go loads the Lynx runtime, creates `<lynx-view>` and
-owns its refresh, responsive/fit sizing and automatic gestures. Rendered
-state uses node observation with a timeout fallback.
+For a raw `webFile`, `LynxPreview` loads the Lynx runtime, creates
+`<lynx-view>` and owns its refresh, responsive/fit sizing and automatic
+gestures. Rendered state uses node observation with a timeout fallback.
+`UltraLynxView` reuses this preview inside a frameless full-viewport shell.
 
-For `webHostFile`, Go creates an iframe and owns outer sizing, navigation,
-reload and load/error presentation. The application owns its runtime,
-bridges, inner viewport and first render. An iframe `load` signal is not
-proof that the application has painted or is healthy. Same-origin
-navigation uses an HTTP preflight; cross-origin navigation does not require
-CORS access from Go.
+For `webHostFile`, `WebHostIframe` creates an iframe and owns outer sizing,
+navigation, reload and load/error presentation. The application owns its
+runtime, bridges, `<lynx-view>`, inner viewport and first render. An iframe
+`load` signal is not proof that the application has painted or is healthy.
+Same-origin navigation uses an HTTP preflight; cross-origin navigation
+does not require CORS access from Go.
 
 The embed parent SDK and iframe host are a separate integration from a
 Web application preview. The SDK resolves `embed.html` relative to its

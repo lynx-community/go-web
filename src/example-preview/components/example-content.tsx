@@ -52,9 +52,9 @@ import { resolveSiteUrl } from '../utils/site-url';
 const LynxPreview = React.lazy(() =>
   import('./lynx-preview').then((module) => ({ default: module.LynxPreview })),
 );
-const AppIframePreview = React.lazy(() =>
-  import('./app-iframe-preview').then((module) => ({
-    default: module.AppIframePreview,
+const WebHostIframe = React.lazy(() =>
+  import('./web-host-iframe').then((module) => ({
+    default: module.WebHostIframe,
   })),
 );
 
@@ -816,7 +816,7 @@ export function ExampleContent({
               <NoSSRComponent>
                 <Suspense fallback={<div>Loading...</div>}>
                   {defaultWebPreviewHost ? (
-                    <AppIframePreview
+                    <WebHostIframe
                       show={webPanelActive}
                       src={defaultWebPreviewFile || ''}
                       reloadKey={webReloadKey}

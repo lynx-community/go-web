@@ -1,20 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LoadingOverlay } from './loading-overlay';
 
-type AppIframeLoadState = {
+type WebHostLoadState = {
   ready: boolean;
   rendered: boolean;
   stage: 'rendering' | null;
   error: string | null;
 };
 
-export type AppIframePreviewProps = {
+export type WebHostIframeProps = {
   show: boolean;
   /** Absolute URL to a complete Web application entry, usually index.html. */
   src: string;
   reloadKey?: number;
   onCanRefreshChange?: (canRefresh: boolean) => void;
-  onLoadStateChange?: (state: AppIframeLoadState) => void;
+  onLoadStateChange?: (state: WebHostLoadState) => void;
   hideOverlay?: boolean;
 };
 
@@ -34,17 +34,17 @@ const IFRAME_STYLE: React.CSSProperties = {
 };
 
 /**
- * Hosts a complete Web application instead of mounting a `.web.bundle`
- * directly. The application owns its runtime, bridge and `<lynx-view>`.
+ * Hosts a complete Web application in an iframe. The application owns its
+ * runtime, bridge and `<lynx-view>`; Go manages iframe loading and reload.
  */
-export const AppIframePreview = ({
+export const WebHostIframe = ({
   show,
   src,
   reloadKey = 0,
   onCanRefreshChange,
   onLoadStateChange,
   hideOverlay = false,
-}: AppIframePreviewProps) => {
+}: WebHostIframeProps) => {
   const [loaded, setLoaded] = useState(false);
   const [navigationSrc, setNavigationSrc] = useState('');
   const [loadError, setLoadError] = useState<string | null>(null);
