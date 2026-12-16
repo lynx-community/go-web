@@ -1,5 +1,11 @@
 # @lynx-js/go-web
 
+## 0.17.0
+
+### Minor Changes
+
+- Give examples for desktop native frameworks such as `lynxtron` 2/3 of the frame's width for the preview, instead of the fixed 280px phone width, so wide desktop screenshots are no longer thumbnails. ([#111](https://github.com/lynx-community/go-web/pull/111))
+
 ## 0.16.0
 
 ### Minor Changes
