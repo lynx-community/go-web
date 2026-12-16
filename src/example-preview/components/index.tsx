@@ -41,6 +41,7 @@ import {
 } from '../utils/icon';
 import {
   getFrameworkConfig,
+  getFrameworkPlatform,
   resolveLocalizedUrl,
 } from '../utils/native-frameworks';
 import { isQrAllowed, resolveOpenIn } from '../utils/open-in-mode';
@@ -58,6 +59,9 @@ const WebHostIframe = React.lazy(() =>
 );
 
 import s from './index.module.scss';
+
+/** Desktop screenshots are wide: their preview takes this share of the width. */
+const DESKTOP_PREVIEW_RATIO = 2 / 3;
 
 const DEFAULT_EXPLORER_URL_CN =
   '/zh/guide/start/quick-start.html#download-lynx-explorer,ios-simulator-platform=macos-arm64,explorer-platform=ios-simulator';
@@ -876,6 +880,11 @@ export function ExampleContent({
               ref={splitPaneRef}
               show={hasPreview}
               vertical={isVertical}
+              horizontalRatio={
+                getFrameworkPlatform(nativeFramework) === 'desktop'
+                  ? DESKTOP_PREVIEW_RATIO
+                  : undefined
+              }
               collapsed={hasPreview && !showPreview}
               onCollapsedChange={(c) => {
                 setShowPreview(!c);

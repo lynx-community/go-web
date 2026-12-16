@@ -38,6 +38,11 @@ interface SplitPaneProps {
   onCollapsedChange?: (collapsed: boolean) => void;
   firstCollapsed?: boolean;
   onFirstCollapsedChange?: (collapsed: boolean) => void;
+  /**
+   * Share of the width the second panel takes by default when horizontal.
+   * Unset keeps the fixed default width, sized for phone previews.
+   */
+  horizontalRatio?: number;
 }
 
 /** Measure the available inner size (content-box) of the split-pane container. */
@@ -65,6 +70,7 @@ export const SplitPane = React.forwardRef<SplitPaneHandle, SplitPaneProps>(
       onCollapsedChange,
       firstCollapsed = false,
       onFirstCollapsedChange,
+      horizontalRatio,
     },
     ref,
   ) => {
@@ -79,6 +85,15 @@ export const SplitPane = React.forwardRef<SplitPaneHandle, SplitPaneProps>(
 
     const previewCollapse = vertical ? PREVIEW_V_COLLAPSE : PREVIEW_H_COLLAPSE;
     const codeCollapse = vertical ? CODE_V_COLLAPSE : CODE_H_COLLAPSE;
+
+    // Default second-panel width when horizontal.
+    const horizontalDefault = useCallback(() => {
+      if (!horizontalRatio) return H_DEFAULT;
+      const containerInner = getContainerInner(containerRef.current, false);
+      return containerInner
+        ? Math.round((containerInner - DIVIDER_SIZE) * horizontalRatio)
+        : H_DEFAULT;
+    }, [horizontalRatio]);
 
     // Set the second panel's flex-basis directly on the DOM.
     // max-width/max-height is clamped to (container - divider) so the second
@@ -139,9 +154,9 @@ export const SplitPane = React.forwardRef<SplitPaneHandle, SplitPaneProps>(
           );
         }
       } else {
-        setSecondSize(collapsed ? COLLAPSED_SIZE : H_DEFAULT);
+        setSecondSize(collapsed ? COLLAPSED_SIZE : horizontalDefault());
       }
-    }, [vertical, collapsed, setSecondSize]);
+    }, [vertical, collapsed, horizontalDefault, setSecondSize]);
 
     // Handle preview collapse/expand triggered by parent (toggle button).
     useLayoutEffect(() => {
@@ -164,11 +179,17 @@ export const SplitPane = React.forwardRef<SplitPaneHandle, SplitPaneProps>(
                 : COLLAPSED_SIZE,
             );
           } else {
-            setSecondSize(H_DEFAULT);
+            setSecondSize(horizontalDefault());
           }
         }
       }
-    }, [collapsed, vertical, previewCollapse, setSecondSize]);
+    }, [
+      collapsed,
+      vertical,
+      previewCollapse,
+      horizontalDefault,
+      setSecondSize,
+    ]);
 
     // Handle first-panel collapse/expand triggered by parent (toggle button).
     useLayoutEffect(() => {
@@ -198,11 +219,17 @@ export const SplitPane = React.forwardRef<SplitPaneHandle, SplitPaneProps>(
                 : COLLAPSED_SIZE,
             );
           } else {
-            setSecondSize(H_DEFAULT);
+            setSecondSize(horizontalDefault());
           }
         }
       }
-    }, [firstCollapsed, vertical, codeCollapse, setSecondSize]);
+    }, [
+      firstCollapsed,
+      vertical,
+      codeCollapse,
+      horizontalDefault,
+      setSecondSize,
+    ]);
 
     // Set initial size on mount
     useLayoutEffect(() => {
@@ -225,9 +252,9 @@ export const SplitPane = React.forwardRef<SplitPaneHandle, SplitPaneProps>(
             : COLLAPSED_SIZE,
         );
       } else {
-        setSecondSize(H_DEFAULT);
+        setSecondSize(horizontalDefault());
       }
-    }, [collapsed, firstCollapsed, vertical, setSecondSize]);
+    }, [collapsed, firstCollapsed, vertical, horizontalDefault, setSecondSize]);
 
     const clearSnapHints = useCallback(() => {
       if (firstRef.current) firstRef.current.style.opacity = '';
@@ -330,7 +357,7 @@ export const SplitPane = React.forwardRef<SplitPaneHandle, SplitPaneProps>(
             : H_DEFAULT,
         );
       } else {
-        setSecondSize(H_DEFAULT);
+        setSecondSize(horizontalDefault());
       }
     }, [
       vertical,
@@ -338,6 +365,7 @@ export const SplitPane = React.forwardRef<SplitPaneHandle, SplitPaneProps>(
       firstCollapsed,
       onCollapsedChange,
       onFirstCollapsedChange,
+      horizontalDefault,
       setSecondSize,
     ]);
 
